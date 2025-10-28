@@ -21,14 +21,17 @@ class Paciente {
 }
 
 class Triagem {
-  + realizarTriagem(p: Paciente)
+  - perguntas : List<String>
+  - pesos : List<int>
+  + realizarTriagem(String[] respostas)
+  + calcularPontuacao(String[] respostas)
 }
 
 class Fila {
   - pacientes: List<Paciente>
+  + ordenarPorPrioridade()
   + adicionarPaciente(p: Paciente)
   + removerProximo(): Paciente
-  + mostrarFila()
 }
 
 class Atendimento {
@@ -40,7 +43,6 @@ class Atendimento {
 class Historico {
   - atendimentos: List<Atendimento>
   + registrarAtendimento(a: Atendimento)
-  + exibirHistorico()
 }
 
 ' =======================
@@ -59,7 +61,7 @@ Historico "1" *-- "0..*" Atendimento
 ' =======================
 ' ASSOCIAÇÕES
 ' =======================
-Atendimento "0..*" -- "1" Medico 
+Atendimento "0..*" -- "1" Medico
 
 Atendimento "0..*" -- "1" Paciente
 

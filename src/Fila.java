@@ -18,7 +18,7 @@ public class Fila {
             return null;
         }
 
-        Paciente paciente = pacientes.remove(0);
+        Paciente paciente = pacientes.removeFirst();
         paciente.setAtendido(true);
         return paciente;
     }
