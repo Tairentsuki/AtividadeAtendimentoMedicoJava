@@ -12,7 +12,7 @@ public class Paciente extends Pessoa {
         super(nome, cpf);
         this.sintomas = sintomas;
         this.atendido = false;
-        this.prioridade = null; // Será definido pela triagem
+        this.prioridade = null;
     }
 
     public String getPrioridade() {

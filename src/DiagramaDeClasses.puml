@@ -1,0 +1,71 @@
+@startuml
+!theme crt-green
+
+' =======================
+' CLASSES
+' =======================
+abstract class Pessoa {
+  # nome: String
+  # cpf: String
+}
+
+class Medico {
+  - crm: String
+  - especialidade: String
+}
+
+class Paciente {
+  - prioridade: String
+  - sintomas: String
+  - atendido: boolean
+}
+
+class Triagem {
+  + realizarTriagem(p: Paciente)
+}
+
+class Fila {
+  - pacientes: List<Paciente>
+  + adicionarPaciente(p: Paciente)
+  + removerProximo(): Paciente
+  + mostrarFila()
+}
+
+class Atendimento {
+  - paciente: Paciente
+  - medico: Medico
+  - horaAtendimento: String
+}
+
+class Historico {
+  - atendimentos: List<Atendimento>
+  + registrarAtendimento(a: Atendimento)
+  + exibirHistorico()
+}
+
+' =======================
+' HERANÇA
+' =======================
+Pessoa <|-- Medico
+Pessoa <|-- Paciente
+
+' =======================
+' COMPOSIÇÕES
+' =======================
+Fila "1" *-- "0..*" Paciente
+
+Historico "1" *-- "0..*" Atendimento
+
+' =======================
+' ASSOCIAÇÕES
+' =======================
+Atendimento "0..*" -- "1" Medico 
+
+Atendimento "0..*" -- "1" Paciente
+
+' =======================
+' DEPENDÊNCIAS
+' =======================
+Triagem ..> Paciente
+
+@enduml
